@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowUp, Github, Linkedin, Mail, Menu, X, MoveUpRight, Command, Braces, Cpu, Database, Layers3, Radio, Sparkles, Activity, Code2 } from "lucide-react";
 import * as THREE from "three";
+import AKFace from "./AKFace";
 import { motion, useReducedMotion } from "motion/react";
 
 const projects = [
@@ -204,7 +205,7 @@ export default function App() {
         </div>
         <div className="hero-art">
           <div className="art-stamp mono">OBJECT / 001<br />THOUGHT IN MOTION</div>
-          <ThreeSculpture />
+          <AKFace />
           <div className="art-caption mono"><span>FIG. 001 — FORM / FUNCTION</span><span>INTERACTIVE STUDY</span></div>
         </div>
         <div className="hero-index mono"><span>SCROLL TO EXPLORE</span><span>© ASN / 2026—27</span></div>
