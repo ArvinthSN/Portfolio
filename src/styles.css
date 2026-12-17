@@ -309,3 +309,32 @@ footer .section-kicker { color: #536b2d; }
 @media(max-width:850px){.ai-hero{grid-template-columns:1fr;min-height:900px}.ai-hero-title{padding-top:120px}.ai-hero-graphic{min-height:370px}.ai-sphere{width:min(60vw,330px)}.ai-detail{grid-template-columns:1fr}.ai-flow{min-height:390px}.ai-stack{grid-template-columns:1fr}.ai-cards{grid-template-columns:1fr}.ai-cards article{min-height:310px}}
 @media(max-width:560px){.ai-nav{height:65px;padding:0 20px}.ai-brand small{display:none}.ai-nav-right{gap:12px;font-size:7px}.ai-nav-right>span{display:none}.ai-hero{padding:25px 20px 40px;min-height:790px}.ai-hero-meta{left:20px;right:20px;font-size:7px}.ai-hero-title{padding-top:105px}.ai-hero h1{font-size:clamp(66px,17vw,95px)}.ai-hero-bottom{margin-top:32px;gap:15px}.ai-hero-bottom p{font-size:12px}.ai-hero-graphic{min-height:300px}.ai-sphere{width:68vw}.ai-side-index{right:20px;font-size:7px}.ai-intro,.ai-deepdive,.ai-stack{padding:75px 20px}.ai-intro h2,.ai-stack h2{font-size:clamp(42px,12vw,64px);margin:50px 0 35px}.ai-track-tabs{grid-template-columns:1fr}.ai-track-tabs button{border-right:0;border-bottom:1px solid var(--ai-line);padding:15px}.ai-detail{padding:45px 20px 65px;gap:20px}.ai-detail-copy h2{font-size:39px;margin:42px 0 18px}.ai-detail-kicker{font-size:7px}.ai-flow{min-height:330px;transform:scale(.96)}.flow-orbit{width:270px;height:270px}.flow-orbit.orbit-two{width:215px;height:315px}.flow-node{width:84px}.ai-process{gap:5px}.ai-process>div{font-size:7px;padding:7px}.ai-cards{margin-top:35px}.ai-stack-visual{padding:8px}.stack-row{grid-template-columns:22px 1fr;gap:8px;padding:14px 8px}.stack-row small{grid-column:2;text-align:left}.ai-footer{padding:60px 20px 20px}.ai-footer h2{font-size:clamp(56px,15vw,85px);margin:50px 0}.ai-footer-bottom{flex-wrap:wrap;gap:18px}.ai-footer-bottom>span{width:100%}}
 @media(prefers-reduced-motion:reduce){.ai-sphere,.ai-ticker>div,.flow-orbit{animation:none}}
+
+
+/* Minimal editorial refresh */
+:root{--bg:#f5f5f1;--paper:#f5f5f1;--ink:#171915;--lime:#b4d52b;--line:#d9dbd3}
+body{background:#f5f5f1;color:#171915}
+.site-header{background:rgba(245,245,241,.93);color:#171915;border-bottom:1px solid #d9dbd3;backdrop-filter:blur(14px)}
+.nav-links a,.header-center{color:#555a51}.brand{color:#171915}
+.hero,.intro,.capabilities,.approach-section{background:#f5f5f1;color:#171915}
+.hero h1,.intro h2,.heading-row h2,.capability-main h2,.approach-content h2{color:#171915}
+.hero h1 em,.intro h2 span,.heading-row h2 em,.capability-main h2 em,.approach-content h2 em{color:#829b1b}
+.hero-meta,.hero-index,.section-kicker{color:#74786f}
+.marquee{background:#e9ece1;color:#30352a}
+.work-section,.lab-section{background:#eeefe9;color:#171915}
+.project-card{border:1px solid #d9dbd3;box-shadow:0 12px 40px rgba(20,24,16,.035)}
+.project-info h3,.project-top{color:#171915}.project-description p,.capability-row p,.capability-sub{color:#686d62}
+.capability-row{border-color:#d9dbd3}.tech-cloud span{border-color:#d9dbd3;color:#555a51}
+.lab-ai{background:#20231e}.lab-fintech{background:#dfe7ca;color:#171915}
+.approach-aside p{color:#686d62}.approach-stamp{border-color:#829b1b;color:#829b1b}
+footer{background:#20231e;color:#f5f5f1}footer .section-kicker{color:#aeb3a6}
+.footer-cta{border-color:#62675d}.footer-cta span,.back-top{background:#b4d52b;color:#171915}
+.footer-bottom .brand,.social-links a{color:#f5f5f1}
+@media(max-width:640px){.nav-links{background:#f5f5f1;border-color:#d9dbd3}}
+
+
+/* Subtle ambient motion layer — shared by the portfolio pages */
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.18;background:radial-gradient(ellipse at 18% 28%,rgba(180,213,43,.16),transparent 32%),radial-gradient(ellipse at 82% 68%,rgba(89,112,75,.10),transparent 34%);background-size:140% 140%;animation:ambient-drift 34s ease-in-out infinite alternate}
+main{isolation:isolate}
+@keyframes ambient-drift{0%{transform:translate3d(-2%,0,0) scale(1);background-position:0% 20%,100% 80%}100%{transform:translate3d(2%,1.5%,0) scale(1.06);background-position:100% 80%,0% 20%}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}

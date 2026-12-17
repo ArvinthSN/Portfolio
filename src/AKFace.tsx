@@ -120,13 +120,13 @@ export default function AKFace() {
     const orb2=new THREE.Mesh(new THREE.OctahedronGeometry(.07),limeBasic);root.add(orb,orb2);
     ring.visible=orb.visible=orb2.visible=false;
 
-    let mx=0,my=0,glitchTime=0,flipped=false,lastTap=0,blinkTime=2,blink=0,frame=0;
+    let mx=0,my=0,glitchTime=0,flipped=false,blinkTime=2,blink=0,frame=0;
     let isRobot=false;
     const modeChange=(value:boolean)=>{isRobot=value;if(modeRef.current)modeRef.current.textContent=value?"ROBOT":"HUMAN";human.visible=!value;robotHead.visible=value;ring.visible=orb.visible=orb2.visible=value;document.body.classList.toggle("ak-robot",value);rimV.intensity=value?4:2.6;root.scale.setScalar(1.3);};
     const trigger=()=>{if(glitchTime>0)return;glitchTime=.75;flipped=false;host.classList.add("is-glitch");};
     const pointerMove=(event:PointerEvent)=>{const rect=host.getBoundingClientRect();mx=((event.clientX-rect.left)/rect.width)*2-1;my=((event.clientY-rect.top)/rect.height)*2-1;};
     let lastClick=0;
-    const click=(event:PointerEvent)=>{const now=performance.now();if(now-lastClick<340)trigger();lastClick=now;};
+    const click=()=>{const now=performance.now();if(now-lastClick<340)trigger();lastClick=now;};
     const resize=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,0,Math.max(6,3.5/(.6887*camera.aspect)));camera.updateProjectionMatrix();};
     host.addEventListener("pointermove",pointerMove);host.addEventListener("pointerdown",click);
     const observer=new ResizeObserver(resize);observer.observe(host);resize();

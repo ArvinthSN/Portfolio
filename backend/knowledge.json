@@ -1,0 +1,94 @@
+[
+  {
+    "id": "P01",
+    "title": "Portfolio overview",
+    "tags": [
+      "portfolio",
+      "about",
+      "developer",
+      "software engineer"
+    ],
+    "content": "Arvinth S.N. is a software engineer interested in backend systems, enterprise integration, data platforms and applied AI. The portfolio focuses on practical engineering workflows, system design and building useful software."
+  },
+  {
+    "id": "P02",
+    "title": "SDD and OpenSpec",
+    "tags": [
+      "openspec",
+      "sdd",
+      "specification",
+      "workflow",
+      "requirements"
+    ],
+    "content": "The spec-driven development workflow explores the existing system, proposes a change, writes testable requirements, plans tasks, implements the change and verifies behavior. OpenSpec is an area of exploration and workflow tooling, not a claim that the portfolio hosts a production OpenSpec service."
+  },
+  {
+    "id": "P03",
+    "title": "Harness Engineering",
+    "tags": [
+      "harness",
+      "agent",
+      "tools",
+      "context",
+      "memory",
+      "policy",
+      "execution"
+    ],
+    "content": "Harness Engineering designs the environment around a model: context assembly, policy and permissions, typed tools, execution state, feedback, tracing and recovery. A reliable agent needs more than a prompt."
+  },
+  {
+    "id": "P04",
+    "title": "Inference Engineering",
+    "tags": [
+      "inference",
+      "kv cache",
+      "prefill",
+      "decode",
+      "batching",
+      "quantization",
+      "latency",
+      "throughput"
+    ],
+    "content": "Inference Engineering focuses on model serving: request scheduling, prefill, decode, KV-cache memory, batching, quantization, latency and throughput. The portfolio's explorer is an educational estimate, not a benchmark."
+  },
+  {
+    "id": "P05",
+    "title": "RAG systems",
+    "tags": [
+      "rag",
+      "retrieval",
+      "embedding",
+      "vector",
+      "chunking",
+      "reranking",
+      "generation"
+    ],
+    "content": "A retrieval-augmented generation workflow ingests source documents, chunks content, creates embeddings, retrieves candidate passages, reranks evidence and generates an answer grounded in selected sources."
+  },
+  {
+    "id": "P06",
+    "title": "Featured projects",
+    "tags": [
+      "projects",
+      "camel",
+      "marketpulse",
+      "synova",
+      "wildlife",
+      "transformer"
+    ],
+    "content": "Featured work includes an XML/JSON transformer using Java, Spring Boot and Apache Camel; MarketPulse for financial-data ingestion and analytics; SYNOVA Agent for insurance workflows; and a wildlife-monitoring computer-vision concept."
+  },
+  {
+    "id": "P07",
+    "title": "Financial data privacy",
+    "tags": [
+      "stocks",
+      "trading",
+      "holdings",
+      "finance",
+      "privacy",
+      "broker"
+    ],
+    "content": "Financial visuals are demonstrations using simulated or public-style data. Personal holdings, broker account information and personal P&L are intentionally excluded from the portfolio."
+  }
+]

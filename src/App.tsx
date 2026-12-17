@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowUp, Github, Linkedin, Mail, Menu, X, MoveUpRight, Braces, Layers3, Sparkles, Activity } from "lucide-react";
 import AKFace from "./AKFace";
 import AIEngineering from "./AIEngineering";
+import AISkills from "./AISkills";
 import { motion, useReducedMotion } from "motion/react";
 
 const projects = [
@@ -82,6 +83,7 @@ export default function App() {
   const reduced = useReducedMotion();
   usePointer();
   if (window.location.pathname === "/ai" || window.location.pathname === "/ai/") return <AIEngineering />;
+  if (window.location.pathname === "/ai-skills" || window.location.pathname === "/ai-skills/") return <AISkills />;
 
   const filters = ["ALL", "BACKEND", "AI / AGENTS", "FINTECH"];
   const visibleProjects = projects.filter((project) => {
@@ -99,7 +101,7 @@ export default function App() {
         <div className="header-center"><span className="status-dot" /> OPEN TO ENGINEERING OPPORTUNITIES</div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
-          {[["WORK", "#work"], ["ABOUT", "#about"], ["AI ENGINEERING", "/ai"], ["LAB", "#lab"], ["CONTACT", "#contact"]].map(([label, href]) => (
+          {[["WORK", "#work"], ["ABOUT", "#about"], ["AI ENGINEERING", "/ai"], ["AGENT SKILLS", "/ai-skills"], ["LAB", "#lab"], ["CONTACT", "#contact"]].map(([label, href]) => (
             <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<MoveUpRight size={12} /></a>
           ))}
         </nav>
@@ -172,7 +174,7 @@ export default function App() {
       <section className="lab-section" id="lab">
         <div className="lab-header"><div className="section-kicker"><span>04 / OPEN EXPERIMENTS</span><span className="kicker-mark">↘</span></div><h2>THE<br /><em>LABORATORY.</em></h2><p>Curiosity, prototypes and systems thinking — made visible.</p></div>
         <div className="lab-grid">
-          <article className="lab-card lab-ai"><div className="lab-card-top mono"><span><Sparkles size={14} /> AI / AGENT SYSTEMS</span><span>LAB 001</span></div><div className="lab-graphic neural-graphic"><div className="neural-core">AI</div>{Array.from({length: 8}, (_, i) => <i key={i} className={`neural-node node-${i + 1}`} />}</div><h3>MAKE MACHINES<br />MORE USEFUL.</h3><p>Exploring LLM applications, retrieval systems, tool use and agent workflows.</p><span className="lab-status">EXPLORING / BUILDING</span></article>
+          <article className="lab-card lab-ai"><div className="lab-card-top mono"><span><Sparkles size={14} /> AI / AGENT SYSTEMS</span><span>LAB 001</span></div><div className="lab-graphic neural-graphic"><div className="neural-core">AI</div>{Array.from({length: 8}, (_, i) => <i key={i} className={`neural-node node-${i + 1}`} />)}</div><h3>MAKE MACHINES<br />MORE USEFUL.</h3><p>Exploring LLM applications, retrieval systems, tool use and agent workflows.</p><span className="lab-status">EXPLORING / BUILDING</span></article>
           <article className="lab-card lab-fintech"><div className="lab-card-top mono"><span><Activity size={14} /> FINANCIAL DATA</span><span>LAB 002</span></div><div className="market-demo"><div className="demo-top mono"><span>MARKET SIGNAL / DEMO</span><span>SIMULATED DATA</span></div><div className="demo-value">DATA<span> / IN MOTION</span></div><svg viewBox="0 0 540 150" role="img" aria-label="Illustrative market data waveform"><path d="M0 110 C30 98 40 120 68 83 S105 102 135 70 S171 93 200 57 S239 84 265 46 S304 72 333 55 S366 61 395 28 S433 57 460 22 S500 45 540 8" fill="none" stroke="#11130f" strokeWidth="3"/><path d="M0 110 C30 98 40 120 68 83 S105 102 135 70 S171 93 200 57 S239 84 265 46 S304 72 333 55 S366 61 395 28 S433 57 460 22 S500 45 540 8 L540 150 L0 150Z" fill="url(#area)" opacity=".24"/><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#11130f"/><stop offset="1" stopColor="#d5f36a" stopOpacity="0"/></linearGradient></defs></svg><div className="demo-axis mono"><span>09:15</span><span>11:30</span><span>13:45</span><span>15:30</span></div></div><h3>READ THE<br />SIGNAL.</h3><p>Market-data pipelines, visual analytics and strategy research using public or simulated datasets.</p><span className="lab-status">NO PERSONAL HOLDINGS / NO BROKER DATA</span></article>
         </div>
         <p className="lab-disclaimer mono">FINTECH VISUALS ARE DEMONSTRATION CONCEPTS. NO PERSONAL INVESTMENT DATA IS DISPLAYED.</p>
