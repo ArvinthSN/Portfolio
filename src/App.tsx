@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ArrowUp, Github, Linkedin, Mail, Menu, X, MoveUpRight, Command, Braces, Cpu, Database, Layers3, Radio, Sparkles, Activity, Code2 } from "lucide-react";
-import * as THREE from "three";
+import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, ArrowUp, Github, Linkedin, Mail, Menu, X, MoveUpRight, Braces, Layers3, Sparkles, Activity } from "lucide-react";
 import AKFace from "./AKFace";
 import AIEngineering from "./AIEngineering";
 import { motion, useReducedMotion } from "motion/react";
@@ -48,95 +47,6 @@ function usePointer() {
     window.addEventListener("mousemove", move);
     return () => window.removeEventListener("mousemove", move);
   }, []);
-}
-
-function ThreeSculpture() {
-  const mountRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  useEffect(() => {
-    const host = mountRef.current;
-    if (!host) return;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0, 7);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(host.clientWidth, host.clientHeight);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    host.appendChild(renderer.domElement);
-
-    const group = new THREE.Group();
-    scene.add(group);
-    const geometry = new THREE.TorusKnotGeometry(1.12, 0.35, 180, 24, 2, 5);
-    const material = new THREE.MeshStandardMaterial({
-      color: "#d5f36a", metalness: 0.78, roughness: 0.22,
-      wireframe: false,
-    });
-    const sculpture = new THREE.Mesh(geometry, material);
-    sculpture.rotation.set(0.45, 0.2, -0.25);
-    group.add(sculpture);
-
-    const wire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.05, 1),
-      new THREE.MeshBasicMaterial({ color: "#d5f36a", wireframe: true, transparent: true, opacity: 0.14 }),
-    );
-    wire.rotation.set(0.3, 0.2, 0);
-    group.add(wire);
-
-    scene.add(new THREE.AmbientLight("#ffffff", 1.25));
-    const key = new THREE.DirectionalLight("#efffc2", 3.2);
-    key.position.set(3, 4, 5);
-    scene.add(key);
-    const rim = new THREE.PointLight("#ff704b", 18, 12);
-    rim.position.set(-3, -2, 2);
-    scene.add(rim);
-
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    const onMove = (event: MouseEvent) => {
-      const rect = host.getBoundingClientRect();
-      targetY = ((event.clientX - rect.left) / rect.width - 0.5) * 0.35;
-      targetX = ((event.clientY - rect.top) / rect.height - 0.5) * 0.25;
-    };
-    host.addEventListener("mousemove", onMove);
-
-    const resize = () => {
-      if (!host) return;
-      const width = host.clientWidth;
-      const height = host.clientHeight;
-      camera.aspect = width / Math.max(height, 1);
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(host);
-
-    const animate = () => {
-      frame = requestAnimationFrame(animate);
-      if (!reduced) {
-        group.rotation.y += (targetY - group.rotation.y) * 0.035 + 0.0025;
-        group.rotation.x += (targetX - group.rotation.x) * 0.035 + 0.0015;
-        sculpture.rotation.z += 0.002;
-        wire.rotation.y -= 0.0012;
-      }
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      host.removeEventListener("mousemove", onMove);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      host.removeChild(renderer.domElement);
-    };
-  }, [reduced]);
-
-  return <div className="three-stage" ref={mountRef} aria-label="Interactive 3D lime metallic sculpture" />;
 }
 
 function Marquee() {
