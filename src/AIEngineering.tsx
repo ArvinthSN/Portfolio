@@ -32,14 +32,6 @@ const rag = [
   ["RERANK","Re-score candidates for relevance and keep a compact evidence set.","Selected evidence"],
   ["GENERATE","Construct a grounded prompt, generate an answer and return source references.","Answer + citations"]
 ];
-const facts = [
-  {tags:["portfolio","about","developer"],q:"What is this portfolio about?",a:"This portfolio presents a software engineer focused on backend systems, enterprise integration, data platforms and applied AI. It emphasizes practical engineering workflows rather than a list of tools."},
-  {tags:["openspec","sdd","spec","specification"],q:"What is the OpenSpec work?",a:"The workflow explores a change from discovery and proposal through testable requirements, planning, implementation and verification. This page is an educational walkthrough, not a production OpenSpec service."},
-  {tags:["harness","agent","tools","context","memory"],q:"What is Harness Engineering?",a:"Harness Engineering designs the environment around a model: context assembly, policy and permissions, typed tools, execution state, feedback, tracing and recovery. A reliable agent needs more than a prompt."},
-  {tags:["inference","kv","cache","prefill","decode","batching","quantization"],q:"What is Inference Engineering?",a:"Inference Engineering focuses on model serving: request scheduling, prefill, decode, KV-cache memory, batching, quantization, latency and throughput. The explorer is an educational estimate, not a benchmark."},
-  {tags:["projects","camel","marketpulse","synova","wildlife"],q:"What projects are featured?",a:"Featured work includes an XML/JSON transformer using Java, Spring Boot and Apache Camel; MarketPulse for financial-data ingestion; SYNOVA Agent for insurance workflows; and a wildlife-monitoring computer-vision concept."},
-  {tags:["stocks","trading","holdings","finance"],q:"Does this show personal stock holdings?",a:"No. Financial visuals are demonstrations using simulated or public-style data. Personal holdings, broker account information and personal P&L are intentionally excluded."}
-];
 function Label({children,right}:{children:ReactNode;right?:string}){return <div className="lab-section-label"><span>{children}</span>{right&&<span>{right}</span>}</div>}
 
 function SpecStudio(){
