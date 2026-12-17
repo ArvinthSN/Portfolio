@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  frontend:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,8 +20,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Install dependencies
+      - name: Install frontend dependencies
         run: npm install
       - name: Type-check and build
         run: npm run build
+  assistant-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install API dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Compile API
+        run: python -m compileall -q backend/app
+      - name: Test retrieval
+        working-directory: backend
+        run: python -m unittest discover -s tests -v
