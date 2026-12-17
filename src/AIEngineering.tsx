@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BrainCircuit, Check, ChevronRight, Database, GitBranch, Play, RotateCcw, Search, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronRight, Database, GitBranch, Play, RotateCcw, Search, ShieldCheck } from "lucide-react";
 import "./AIEngineering.css";
 
 type Track = "sdd" | "harness" | "inference" | "rag";
