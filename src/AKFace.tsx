@@ -4,6 +4,7 @@ import * as THREE from "three";
 export default function AKFace() {
   const hostRef = useRef<HTMLDivElement>(null);
   const [robot, setRobot] = useState(false);
+  const modeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -121,7 +122,7 @@ export default function AKFace() {
 
     let mx=0,my=0,glitchTime=0,flipped=false,lastTap=0,blinkTime=2,blink=0,frame=0;
     let isRobot=false;
-    const modeChange=(value:boolean)=>{isRobot=value;human.visible=!value;robotHead.visible=value;ring.visible=orb.visible=orb2.visible=value;document.body.classList.toggle("ak-robot",value);rimV.intensity=value?4:2.6;root.scale.setScalar(1.3);};
+    const modeChange=(value:boolean)=>{isRobot=value;if(modeRef.current)modeRef.current.textContent=value?"ROBOT":"HUMAN";human.visible=!value;robotHead.visible=value;ring.visible=orb.visible=orb2.visible=value;document.body.classList.toggle("ak-robot",value);rimV.intensity=value?4:2.6;root.scale.setScalar(1.3);};
     const trigger=()=>{if(glitchTime>0)return;glitchTime=.75;flipped=false;host.classList.add("is-glitch");};
     const pointerMove=(event:PointerEvent)=>{const rect=host.getBoundingClientRect();mx=((event.clientX-rect.left)/rect.width)*2-1;my=((event.clientY-rect.top)/rect.height)*2-1;};
     let lastClick=0;
@@ -162,7 +163,7 @@ export default function AKFace() {
   const swap=()=>{const event=new PointerEvent("pointerdown",{bubbles:true});hostRef.current?.dispatchEvent(event);hostRef.current?.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));};
   return <div className="ak-face" ref={hostRef} aria-label="Interactive 3D character. Double-click to switch between human and robot.">
     <div className="ak-face-word" aria-hidden="true">AK</div>
-    <div className="ak-face-top"><span>ASN / FACE.03</span><span>MODE: {robot ? "ROBOT" : "HUMAN"}</span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP</button></div>
+    <div className="ak-face-top"><span>ASN / FACE.03</span><span>MODE: <span ref={modeRef}>{robot ? "ROBOT" : "HUMAN"}</span></span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP</button></div>
     <div className="ak-face-hint"> <b>DOUBLE-CLICK THE FACE</b></div>
     <div className="ak-face-bottom" aria-hidden="true">AK // ACID // BRUTAL // 3D // GLITCH // ROBOT //&nbsp; AK // ACID // BRUTAL // 3D // GLITCH // ROBOT //</div>
     <style>{`
