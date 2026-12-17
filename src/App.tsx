@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowUp, Github, Linkedin, Mail, Menu, X, MoveUpRight, Braces, Layers3, Sparkles, Activity } from "lucide-react";
 import AKFace from "./AKFace";
 import AIEngineering from "./AIEngineering";
+import AISkills from "./AISkills";
 import { motion, useReducedMotion } from "motion/react";
 
 const projects = [
@@ -82,6 +83,7 @@ export default function App() {
   const reduced = useReducedMotion();
   usePointer();
   if (window.location.pathname === "/ai" || window.location.pathname === "/ai/") return <AIEngineering />;
+  if (window.location.pathname === "/ai-skills" || window.location.pathname === "/ai-skills/") return <AISkills />;
 
   const filters = ["ALL", "BACKEND", "AI / AGENTS", "FINTECH"];
   const visibleProjects = projects.filter((project) => {
@@ -99,7 +101,7 @@ export default function App() {
         <div className="header-center"><span className="status-dot" /> OPEN TO ENGINEERING OPPORTUNITIES</div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
-          {[["WORK", "#work"], ["ABOUT", "#about"], ["AI ENGINEERING", "/ai"], ["LAB", "#lab"], ["CONTACT", "#contact"]].map(([label, href]) => (
+          {[["WORK", "#work"], ["ABOUT", "#about"], ["AI ENGINEERING", "/ai"], ["AGENT SKILLS", "/ai-skills"], ["LAB", "#lab"], ["CONTACT", "#contact"]].map(([label, href]) => (
             <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<MoveUpRight size={12} /></a>
           ))}
         </nav>
