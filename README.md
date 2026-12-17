@@ -1,41 +1,39 @@
-# ASN® — Experimental Engineering Portfolio
+# ASN® — Engineering Portfolio
 
-A typography-first brutalist portfolio for Arvinth S.N., using an acid-lime / obsidian visual system, asymmetric editorial layouts and an interactive Three.js hero.
+A minimal editorial portfolio for Arvinth S.N., with a dedicated interactive AI engineering laboratory.
 
 ## Stack
-
-- React + TypeScript + Vite
-- Three.js for the interactive 3D sculpture
-- Motion for scroll-reveal project cards
+- React 19 + TypeScript + Vite
+- Three.js for the interactive AK Face hero
+- Motion for interface transitions
 - Lucide React icons
-- CSS design system with responsive layouts
+- Responsive CSS design system
 
 ## Run locally
-
-```bash
+\`\`\`bash
 npm install
 npm run dev
-```
+\`\`\`
 
 Create a production build:
-
-```bash
+\`\`\`bash
 npm run build
 npm run preview
-```
+\`\`\`
 
-## Sections
+## AI Engineering laboratory
+Open \`/ai\` to explore:
+- **SDD / OpenSpec Studio:** guided change workflow from exploration through verification. This does not execute the OpenSpec CLI.
+- **Harness Engineering:** deterministic agent-loop simulator with a visible execution trace. It does not call an LLM or external tools.
+- **Inference Explorer:** adjustable, simplified KV-cache workload estimate. It is not a model-specific benchmark.
+- **RAG Explorer:** selectable retrieval pipeline from ingestion to grounded generation.
+- **Portfolio Knowledge Assistant:** local curated Q&A preview. It makes no external API calls and is not a live LLM/RAG service.
 
-- Hero / interactive 3D sculpture
-- About / engineering approach
-- Selected projects / category filters
-- Technical universe
-- AI and financial-data demonstration lab
-- Contact links
+## Architecture boundaries
+The current project is a static frontend. It does not include a production AI backend, vector database, authentication, model-serving runtime or live GitHub API integration. Those require separate service configuration and credentials. Interactive labs are intentionally labeled as local educational simulations.
 
 ## Notes
-
-- The fintech visualization is illustrative demo data. It does not show personal holdings, broker information, account values or personal P&L.
-- Project descriptions are portfolio summaries; add verified live demo and repository links before publishing.
-- Replace the LinkedIn URL and contact email in `src/App.tsx` with the exact public profile/contact details you want to share.
-- The app respects reduced-motion preferences for the WebGL hero and CSS animations.
+- Financial visuals are illustrative demo data. Personal holdings, broker information, account values and personal P&L are not displayed.
+- Verify project descriptions, public repository links, LinkedIn URL and contact details before publishing.
+- The application respects reduced-motion preferences.
+- The \`/ai\` route requires SPA fallback support from the hosting provider. For GitHub Pages, configure a fallback or use hash-based routing.
