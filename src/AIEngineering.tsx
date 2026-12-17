@@ -8,10 +8,11 @@ const tracks = [
 ];
 
 function FlowDiagram({ track }: { track: typeof tracks[number] }) {
+  const positions = [["50%", "8%"], ["88%", "37%"], ["74%", "86%"], ["26%", "86%"], ["12%", "37%"]];
   return <div className={`ai-flow ai-flow-${track.color}`}>
     <div className="flow-orbit orbit-one" /><div className="flow-orbit orbit-two" />
     <div className="flow-core"><span>{track.number}</span><b>{track.id === "sdd" ? "SPEC" : track.id === "harness" ? "AGENT" : "LLM"}</b><small>ENGINE</small></div>
-    <div className="flow-nodes">{track.steps.map((step, i) => <div className="flow-node" key={step} style={{ "--node-index": i } as CSSProperties}><i>{String(i + 1).padStart(2, "0")}</i><b>{step}</b></div>)}</div>
+    <div className="flow-nodes">{track.steps.map((step, i) => <div className="flow-node" key={step} style={{ left: positions[i][0], top: positions[i][1] } as CSSProperties}><i>{String(i + 1).padStart(2, "0")}</i><b>{step}</b></div>)}</div>
     <div className="flow-caption">SYSTEM MAP / {track.number}</div>
   </div>;
 }
