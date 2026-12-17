@@ -161,29 +161,11 @@ export default function AKFace() {
   }, []);
 
   const swap=()=>{const event=new PointerEvent("pointerdown",{bubbles:true});hostRef.current?.dispatchEvent(event);hostRef.current?.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));};
-  return <div className="ak-face" ref={hostRef} aria-label="Interactive 3D character. Double-click to switch between human and robot.">
+  return <div className="ak-face" ref={hostRef} aria-label="Interactive 3D AK character. Double-click the character or use Swap to switch between human and robot.">
     <div className="ak-face-word" aria-hidden="true">AK</div>
-    <div className="ak-face-top"><span>ASN / FACE.03</span><span>MODE: <span ref={modeRef}>{robot ? "ROBOT" : "HUMAN"}</span></span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP</button></div>
-    <div className="ak-face-hint"> <b>DOUBLE-CLICK THE FACE</b></div>
-    <div className="ak-face-bottom" aria-hidden="true">AK // ACID // BRUTAL // 3D // GLITCH // ROBOT //&nbsp; AK // ACID // BRUTAL // 3D // GLITCH // ROBOT //</div>
-    <style>{`
-      .ak-face{position:absolute;inset:0;overflow:hidden;background:#c6ff00;color:#000;isolation:isolate;touch-action:manipulation;cursor:crosshair;transition:background .35s,color .35s}
-      .ak-face canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
-      .ak-face-word{position:absolute;z-index:0;left:0;right:0;top:50%;transform:translateY(-52%);text-align:center;font-family:'Archivo Black',Impact,sans-serif;font-size:min(70vw,62vh);line-height:.8;letter-spacing:-.05em;pointer-events:none;user-select:none}
-      .ak-face-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#000;color:#c6ff00;font:700 9px 'Space Mono',monospace}
-      .ak-face-top button{border:0;background:#9a1cff;color:#c6ff00;padding:5px 9px;font:inherit;cursor:pointer}
-      .ak-face-hint{position:absolute;z-index:3;left:0;right:0;bottom:48px;text-align:center;font:700 9px 'Space Mono',monospace;pointer-events:none}
-      .ak-face-hint b{background:#000;color:#c6ff00;padding:5px 9px;animation:akBlink 1.2s steps(2) infinite}
-      .ak-face-bottom{position:absolute;z-index:3;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;background:#000;color:#c6ff00;padding:10px 0;font:700 9px 'Space Mono',monospace;animation:akMarquee 18s linear infinite}
-      .ak-face.is-glitch{animation:akGlitch .13s steps(2) infinite}
-      .ak-face.is-glitch canvas{filter:hue-rotate(70deg) contrast(1.2)}
-      .ak-robot .ak-face{background:#000;color:#c6ff00}
-      .ak-robot .ak-face-word{color:#9a1cff}
-      @keyframes akMarquee{to{transform:translateX(-8%)}}
-      @keyframes akBlink{50%{opacity:.35}}
-      @keyframes akGlitch{0%{transform:translate(3px,-2px)}50%{transform:translate(-4px,2px) skewX(3deg)}100%{transform:none}}
-      @media(max-width:640px){.ak-face-word{font-size:min(76vw,42vh)}.ak-face-top{font-size:8px;padding:8px}.ak-face-hint{bottom:43px}.ak-face-bottom{font-size:7px;padding:8px 0}}
-      @media(prefers-reduced-motion:reduce){.ak-face-hint b,.ak-face-bottom{animation:none}}
-    `}</style>
+    <div className="ak-face-top"><span>ASN / FACE.03</span><span className="ak-mode-label">MODE: <span ref={modeRef}>{robot ? "ROBOT" : "HUMAN"}</span></span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP <span aria-hidden="true">↗</span></button></div>
+    <div className="ak-face-hint"><b>DOUBLE-CLICK TO TRANSFORM</b></div>
+    <div className="ak-face-bottom" aria-hidden="true">AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /&nbsp; AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /</div>
+
   </div>;
 }
