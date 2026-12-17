@@ -118,7 +118,11 @@ export default function App() {
           </div>
         </div>
         <div className="hero-art">
+          <div className="art-halo" aria-hidden="true" />
+          <div className="art-orbit art-orbit-one" aria-hidden="true" />
+          <div className="art-orbit art-orbit-two" aria-hidden="true" />
           <div className="art-stamp mono">OBJECT / 001<br />THOUGHT IN MOTION</div>
+          <div className="art-coordinate mono">AK — 3D STUDY<br />HUMAN / MACHINE</div>
           <AKFace />
           <div className="art-caption mono"><span>FIG. 001 — FORM / FUNCTION</span><span>INTERACTIVE STUDY</span></div>
         </div>
