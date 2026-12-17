@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowDown, ArrowLeft, ArrowUpRight, Braces, Cpu, GitBranch, Layers3, Network, Radio, Workflow, Zap } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Cpu, GitBranch, Workflow } from "lucide-react";
 
 const tracks = [
   { id: "sdd", number: "01", label: "SPEC-DRIVEN DEVELOPMENT", title: "MAKE THE SPEC THE SOURCE OF TRUTH.", intro: "Turn intent into an executable path. Define what should change, why it matters, and how the result will be verified before implementation begins.", color: "acid", steps: ["EXPLORE", "SPECIFY", "PLAN", "IMPLEMENT", "VERIFY"], tools: ["OpenSpec", "Git", "TypeScript", "CLI workflows"], note: "A workflow-first approach to reducing ambiguity and keeping implementation aligned with requirements." },
