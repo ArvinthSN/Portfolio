@@ -331,3 +331,10 @@ footer{background:#20231e;color:#f5f5f1}footer .section-kicker{color:#aeb3a6}
 .footer-cta{border-color:#62675d}.footer-cta span,.back-top{background:#b4d52b;color:#171915}
 .footer-bottom .brand,.social-links a{color:#f5f5f1}
 @media(max-width:640px){.nav-links{background:#f5f5f1;border-color:#d9dbd3}}
+
+
+/* Subtle ambient motion layer — shared by the portfolio pages */
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.18;background:radial-gradient(ellipse at 18% 28%,rgba(180,213,43,.16),transparent 32%),radial-gradient(ellipse at 82% 68%,rgba(89,112,75,.10),transparent 34%);background-size:140% 140%;animation:ambient-drift 34s ease-in-out infinite alternate}
+main{isolation:isolate}
+@keyframes ambient-drift{0%{transform:translate3d(-2%,0,0) scale(1);background-position:0% 20%,100% 80%}100%{transform:translate3d(2%,1.5%,0) scale(1.06);background-position:100% 80%,0% 20%}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
