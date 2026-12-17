@@ -44,7 +44,8 @@ class AssistantResponse(BaseModel):
 
 
 def tokens(value: str) -> set[str]:
-    return {part for part in re.findall(r"[a-z0-9+#.-]+", value.lower()) if len(part) > 1}
+    stop_words = {"what", "is", "the", "a", "an", "and", "for", "of", "in", "on", "to", "with", "does", "this", "that", "how", "can", "me", "show", "are", "do", "i", "it", "from", "into", "as"}
+    return {part for part in re.findall(r"[a-z0-9+#.-]+", value.lower()) if len(part) > 1 and part not in stop_words}
 
 
 def retrieve(query: str, limit: int = 4) -> list[dict[str, Any]]:
