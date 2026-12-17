@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Braces, Cpu, GitBranch, Layers3, Network, Radio, Workflow, Zap } from "lucide-react";
 
 const tracks = [
@@ -11,7 +11,7 @@ function FlowDiagram({ track }: { track: typeof tracks[number] }) {
   return <div className={`ai-flow ai-flow-${track.color}`}>
     <div className="flow-orbit orbit-one" /><div className="flow-orbit orbit-two" />
     <div className="flow-core"><span>{track.number}</span><b>{track.id === "sdd" ? "SPEC" : track.id === "harness" ? "AGENT" : "LLM"}</b><small>ENGINE</small></div>
-    <div className="flow-nodes">{track.steps.map((step, i) => <div className="flow-node" key={step} style={{ "--node-index": i } as React.CSSProperties}><i>{String(i + 1).padStart(2, "0")}</i><b>{step}</b></div>)}</div>
+    <div className="flow-nodes">{track.steps.map((step, i) => <div className="flow-node" key={step} style={{ "--node-index": i } as CSSProperties}><i>{String(i + 1).padStart(2, "0")}</i><b>{step}</b></div>)}</div>
     <div className="flow-caption">SYSTEM MAP / {track.number}</div>
   </div>;
 }
