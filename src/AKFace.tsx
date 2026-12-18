@@ -127,7 +127,7 @@ export default function AKFace() {
     const pointerMove=(event:PointerEvent)=>{const rect=host.getBoundingClientRect();mx=((event.clientX-rect.left)/rect.width)*2-1;my=((event.clientY-rect.top)/rect.height)*2-1;};
     let lastClick=0;
     const click=()=>{const now=performance.now();if(now-lastClick<340)trigger();lastClick=now;};
-    const resize=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,0,Math.max(6,3.5/(.6887*camera.aspect)));camera.updateProjectionMatrix();};
+    const resize=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,0,7);camera.updateProjectionMatrix();};
     host.addEventListener("pointermove",pointerMove);host.addEventListener("pointerdown",click);
     const observer=new ResizeObserver(resize);observer.observe(host);resize();
     const clock=new THREE.Clock();
