@@ -16,3 +16,28 @@
 @media(max-width:850px){.ai-track-section,.architecture-section,.knowledge-section{padding:80px 6vw}.minimal-hero{padding-left:7vw;padding-right:7vw}.minimal-tabs{grid-template-columns:repeat(2,1fr)}.minimal-tabs button:nth-child(2){border-right:0}.minimal-tabs button:nth-child(-n+2){border-bottom:1px solid var(--lab-line)}.ai-track-heading,.architecture-heading{grid-template-columns:1fr;gap:20px}.knowledge-layout{grid-template-columns:1fr;gap:35px}.minimal-footer{padding-left:7vw;padding-right:7vw}}
 @media(max-width:600px){.minimal-nav{height:64px;padding:0 18px}.minimal-nav nav{display:none}.minimal-brand small{display:none}.minimal-hero{min-height:610px;padding:25px 20px 22px}.minimal-hero-top,.minimal-hero-index{font-size:7px}.minimal-hero h1{font-size:clamp(68px,16vw,104px)}.minimal-intro{font-size:13px;max-width:320px}.ai-track-section,.architecture-section,.knowledge-section{padding:70px 20px}.lab-section-label{font-size:7px}.ai-track-heading{margin:45px 0 30px}.ai-track-heading h2,.architecture-heading h2{font-size:43px}.minimal-tabs button{padding:13px 10px;min-height:105px}.minimal-tabs button>b{font-size:8px}.minimal-tabs button>small{font-size:9px}.track-intro{align-items:start;gap:12px;flex-direction:column;margin:32px 0 15px}.lab-workbench{padding:17px 14px 14px}.workbench-heading{align-items:start}.workbench-heading h3{font-size:20px}.workbench-heading>span{font-size:7px;text-align:right}.spec-layout,.harness-grid,.inference-layout{grid-template-columns:1fr}.stage-list,.harness-steps{border-right:0;border-bottom:1px solid var(--lab-line);padding:10px 0}.stage-button,.harness-step{padding:10px}.stage-detail,.harness-inspector{padding:20px 0 10px}.stage-detail h4,.harness-inspector h4{font-size:21px;margin-top:20px}.artifact-row{flex-direction:column;gap:7px}.rag-pipeline{grid-template-columns:repeat(3,1fr)}.rag-step:nth-child(3){border-right:0}.rag-step:nth-child(-n+3){border-bottom:1px solid var(--lab-line)}.architecture-row{grid-template-columns:25px 1fr;gap:8px;padding:15px 7px}.architecture-row>small{grid-column:2}.architecture-row>i{display:none}.knowledge-card{padding:15px}.knowledge-input{gap:7px}.knowledge-input button{padding:9px 7px}.suggested-questions{flex-direction:column;align-items:stretch}.suggested-questions button{justify-content:space-between}.minimal-footer{padding:50px 20px 22px;display:block}.minimal-footer h2{font-size:65px;margin-top:35px}.minimal-footer-links{margin-top:40px}.inference-output>strong{font-size:43px}}
 @media(prefers-reduced-motion:reduce){.ai-lab-page *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Scroll-driven AK assembly sits behind the AI engineering content. */
+.ai-lab-page { position: relative; isolation: isolate; overflow: clip; }
+.ai-assembly-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .17;
+  mix-blend-mode: multiply;
+}
+.ai-assembly-background canvas { display: block; width: 100%; height: 100%; }
+.ai-lab-page > :not(.ai-assembly-background) { position: relative; z-index: 1; }
+.ai-lab-page > .minimal-nav { position: sticky; top: 0; z-index: 20; }
+.minimal-hero {
+  background: linear-gradient(90deg, transparent 49.95%, rgba(23,25,21,.035) 50%, transparent 50.05%), rgba(245,245,241,.82);
+}
+@media (max-width: 700px) {
+  .ai-assembly-background { opacity: .11; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-assembly-background { opacity: .08; }
+}
