@@ -442,3 +442,34 @@ main{isolation:isolate}
   .ak-face-word { font-size: 44vw; }
   .ak-face-hint { bottom: 6%; }
 }
+
+
+/* Reuse the original AK face as a quiet, full-page homepage backdrop. */
+main { position: relative; isolation: isolate; }
+.ak-face-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: .24;
+  overflow: hidden;
+  pointer-events: none;
+  cursor: default;
+}
+.ak-face-background canvas {
+  pointer-events: none;
+  filter: saturate(.82);
+}
+main > :not(.ak-face-background):not(.cursor-glow) {
+  position: relative;
+  z-index: 1;
+}
+.site-header { position: sticky; top: 0; z-index: 20; }
+.ak-face-background.is-glitch { animation: none; }
+@media (max-width: 700px) {
+  .ak-face-background { opacity: .17; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-face-background { opacity: .13; }
+}
