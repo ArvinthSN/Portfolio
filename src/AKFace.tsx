@@ -122,7 +122,7 @@ export default function AKFace() {
 
     let mx=0,my=0,glitchTime=0,flipped=false,blinkTime=2,blink=0,frame=0;
     let isRobot=false;
-    const modeChange=(value:boolean)=>{isRobot=value;if(modeRef.current)modeRef.current.textContent=value?"ROBOT":"HUMAN";human.visible=!value;robotHead.visible=value;ring.visible=orb.visible=orb2.visible=value;document.body.classList.toggle("ak-robot",value);rimV.intensity=value?4:2.6;root.scale.setScalar(1.3);};
+    const modeChange=(value:boolean)=>{isRobot=value;if(modeRef.current)modeRef.current.textContent=value?"ROBOT":"HUMAN";human.visible=!value;robotHead.visible=value;ring.visible=orb.visible=orb2.visible=value;document.body.classList.toggle("ak-robot",value);rimV.intensity=value?4:2.6;root.scale.setScalar(1.02);};
     const trigger=()=>{if(glitchTime>0)return;glitchTime=.75;flipped=false;host.classList.add("is-glitch");};
     const pointerMove=(event:PointerEvent)=>{const rect=host.getBoundingClientRect();mx=((event.clientX-rect.left)/rect.width)*2-1;my=((event.clientY-rect.top)/rect.height)*2-1;};
     let lastClick=0;
