@@ -29,15 +29,31 @@
   opacity: .17;
   mix-blend-mode: multiply;
 }
-.ai-assembly-background canvas { display: block; width: 100%; height: 100%; }
+.ai-assembly-background {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  opacity: .34; mix-blend-mode: multiply; isolation: isolate;
+}
+.ai-assembly-background canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; }
+.ai-assembly-wordmark {
+  position: absolute; z-index: 0; left: 50%; top: 48%; transform: translate(-50%, -50%);
+  color: #9a1cff; opacity: .12;
+  font: 900 clamp(250px, 57vw, 760px)/.72 Impact, "Arial Black", sans-serif;
+  letter-spacing: -.095em; white-space: nowrap; user-select: none;
+}
+.ai-assembly-status {
+  position: absolute; z-index: 2; top: 92px; left: 6vw; right: 6vw;
+  display: flex; justify-content: space-between; color: #819b1b;
+  font: 8px "DM Mono", monospace; letter-spacing: .12em; opacity: .72;
+}
+.ai-assembly-background[data-online="true"] .ai-assembly-wordmark { color: #9a1cff; opacity: .2; }
 .ai-lab-page > :not(.ai-assembly-background) { position: relative; z-index: 1; }
 .ai-lab-page > .minimal-nav { position: sticky; top: 0; z-index: 20; }
 .minimal-hero {
   background: linear-gradient(90deg, transparent 49.95%, rgba(23,25,21,.035) 50%, transparent 50.05%), rgba(245,245,241,.82);
 }
 @media (max-width: 700px) {
-  .ai-assembly-background { opacity: .11; }
+  .ai-assembly-background { opacity: .24; } .ai-assembly-wordmark { font-size: 64vw; } .ai-assembly-status { top: 76px; left: 20px; right: 20px; font-size: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ai-assembly-background { opacity: .08; }
+  .ai-assembly-background { opacity: .16; }
 }
