@@ -188,7 +188,7 @@ export default function AKAssemblyBackground() {
       rimLime.position.set(Math.cos(time * 0.7) * 5, -1, 3 + Math.sin(time) * 2);
       visorMaterial.color.setHex(0x2a0059).lerp(new THREE.Color(violetColor), smooth((progress - 0.84) / 0.1));
       scan.position.x = Math.sin(time * 2.4) * 0.38;
-      antennaTip.mesh.scale.setScalar((0.5 + 0.5 * clamp((progress - 0.82) / 0.1)) * (1 + Math.sin(time * 6) * 0.2 * assembled));
+      antennaTip.scale.setScalar((0.5 + 0.5 * clamp((progress - 0.82) / 0.1)) * (1 + Math.sin(time * 6) * 0.2 * assembled));
       const nowOnline = progress > 0.93;
       if (nowOnline !== online) {
         online = nowOnline;
