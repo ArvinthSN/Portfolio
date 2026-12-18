@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-export default function AKFace() {
+export default function AKFace({ background = false }: { background?: boolean }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [robot, setRobot] = useState(false);
   const modeRef = useRef<HTMLSpanElement>(null);
@@ -128,7 +128,8 @@ export default function AKFace() {
     let lastClick=0;
     const click=()=>{const now=performance.now();if(now-lastClick<340)trigger();lastClick=now;};
     const resize=()=>{const w=host.clientWidth||1,h=host.clientHeight||1;renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,0,7);camera.updateProjectionMatrix();};
-    host.addEventListener("pointermove",pointerMove);host.addEventListener("pointerdown",click);
+    if (background) window.addEventListener("pointermove", pointerMove);
+    else { host.addEventListener("pointermove",pointerMove); host.addEventListener("pointerdown",click); }
     const observer=new ResizeObserver(resize);observer.observe(host);resize();
     const clock=new THREE.Clock();
     const animate=()=>{
@@ -154,6 +155,7 @@ export default function AKFace() {
     animate();
     return ()=>{
       cancelAnimationFrame(frame);observer.disconnect();
+      window.removeEventListener("pointermove", pointerMove);
       host.removeEventListener("pointermove",pointerMove);host.removeEventListener("pointerdown",click);
       renderer.dispose();headGeometry.dispose();skin.dispose();black.dispose();metal.dispose();capViolet.dispose();
       host.removeChild(renderer.domElement);document.body.classList.remove("ak-robot");
@@ -161,11 +163,13 @@ export default function AKFace() {
   }, []);
 
   const swap=()=>{const event=new PointerEvent("pointerdown",{bubbles:true});hostRef.current?.dispatchEvent(event);hostRef.current?.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));};
-  return <div className="ak-face" ref={hostRef} aria-label="Interactive 3D AK character. Double-click the character or use Swap to switch between human and robot.">
-    <div className="ak-face-word" aria-hidden="true">AK</div>
-    <div className="ak-face-top"><span>ASN / FACE.03</span><span className="ak-mode-label">MODE: <span ref={modeRef}>{robot ? "ROBOT" : "HUMAN"}</span></span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP <span aria-hidden="true">↗</span></button></div>
-    <div className="ak-face-hint"><b>DOUBLE-CLICK TO TRANSFORM</b></div>
-    <div className="ak-face-bottom" aria-hidden="true">AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /&nbsp; AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /</div>
-
+  return <div className={background ? "ak-face ak-face-background" : "ak-face"} ref={hostRef}
+    aria-label={background ? "AK 3D face background" : "Interactive 3D AK character. Double-click the character or use Swap to switch between human and robot."}>
+    {!background && <>
+      <div className="ak-face-word" aria-hidden="true">AK</div>
+      <div className="ak-face-top"><span>ASN / FACE.03</span><span className="ak-mode-label">MODE: <span ref={modeRef}>{robot ? "ROBOT" : "HUMAN"}</span></span><button type="button" onClick={()=>{swap();setRobot(v=>!v);}}>SWAP <span aria-hidden="true">↗</span></button></div>
+      <div className="ak-face-hint"><b>DOUBLE-CLICK TO TRANSFORM</b></div>
+      <div className="ak-face-bottom" aria-hidden="true">AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /&nbsp; AK / ACID / FORM / FUNCTION / HUMAN ↔ MACHINE /</div>
+    </>}
   </div>;
 }
