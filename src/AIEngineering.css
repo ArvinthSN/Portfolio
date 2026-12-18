@@ -21,15 +21,6 @@
 /* Scroll-driven AK assembly sits behind the AI engineering content. */
 .ai-lab-page { position: relative; isolation: isolate; overflow: clip; }
 .ai-assembly-background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: .17;
-  mix-blend-mode: multiply;
-}
-.ai-assembly-background {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   opacity: .34; mix-blend-mode: multiply; isolation: isolate;
 }
