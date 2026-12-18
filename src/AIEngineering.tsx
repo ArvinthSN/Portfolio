@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, BrainCircuit, Check, ChevronRight, Database, GitBranch, Play, RotateCcw, Search, ShieldCheck } from "lucide-react";
 import "./AIEngineering.css";
+import AKAssemblyBackground from "./AKAssemblyBackground";
 
 type Track = "sdd" | "harness" | "inference" | "rag";
 const tracks: {id:Track; n:string; title:string; sub:string}[] = [
@@ -79,7 +80,7 @@ function KnowledgeAssistant(){
 }
 export default function AIEngineering(){
  const [active,setActive]=useState<Track>("sdd");const current=tracks.find(x=>x.id===active)??tracks[0];
- return <main className="ai-lab-page"><header className="minimal-nav"><a href="/" className="minimal-brand">ASN<span>®</span><small>ENGINEERING / 01</small></a><nav><a href="/#work">WORK</a><a href="/#about">ABOUT</a><a href="/#contact">CONTACT</a></nav><a href="/" className="nav-back"><ArrowLeft size={14}/> PORTFOLIO</a></header>
+ return <main className="ai-lab-page"><AKAssemblyBackground /><header className="minimal-nav"><a href="/" className="minimal-brand">ASN<span>®</span><small>ENGINEERING / 01</small></a><nav><a href="/#work">WORK</a><a href="/#about">ABOUT</a><a href="/#contact">CONTACT</a></nav><a href="/" className="nav-back"><ArrowLeft size={14}/> PORTFOLIO</a></header>
  <section className="minimal-hero"><div className="minimal-hero-top"><span>FIELD NOTES / 2026—27</span><span>ARTIFICIAL INTELLIGENCE × SYSTEMS</span></div><div className="minimal-hero-content"><p className="minimal-eyebrow"><i/> A PRACTICAL STUDY OF THE SYSTEMS AROUND AI</p><h1>BEYOND<br/><em>THE MODEL.</em></h1><p className="minimal-intro">Specifications, agent runtimes, inference systems and retrieval — explored as engineering disciplines, not just model features.</p><a href="#interactive-lab" className="minimal-scroll">EXPLORE THE LAB <ArrowDownRight size={16}/></a></div><div className="minimal-hero-index"><span>ASN / AI SYSTEMS</span><span>01 — 04 / INTERACTIVE TRACKS</span></div></section>
  <section className="ai-track-section" id="interactive-lab"><Label right="SELECT A DOMAIN TO EXPLORE">01 / ENGINEERING DOMAINS</Label><div className="ai-track-heading"><h2>Understand the layers.<br/><em>Engineer the whole system.</em></h2><p>Each environment is a small interactive model of an engineering workflow. Change its state and inspect the consequences.</p></div>
  <div className="minimal-tabs" role="tablist" aria-label="AI engineering domains">{tracks.map(t=><button key={t.id} role="tab" aria-selected={active===t.id} className={active===t.id?"active":""} onClick={()=>setActive(t.id)}><span>{t.n}</span><b>{t.title}</b><small>{t.sub}</small><ArrowUpRight size={15}/></button>)}</div><div className="track-intro"><div><span>ACTIVE ENVIRONMENT / {current.n}</span><h3>{current.title}</h3></div><p>{current.sub}</p></div>
